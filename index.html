@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contador de Calorias</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <h1>Contador de Calorias</h1>
+        <p>Registre refeições, acompanhe seu total diário e fique de olho na meta.</p>
+      </div>
+      <div class="goal-card">
+        <label for="goal">Meta diária</label>
+        <div class="goal-input">
+          <input id="goal" type="number" min="0" step="1" placeholder="2000" />
+          <span>kcal</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="stats">
+      <article class="card">
+        <span class="label">Consumidas</span>
+        <strong id="consumed">0 kcal</strong>
+      </article>
+      <article class="card">
+        <span class="label">Restantes</span>
+        <strong id="remaining">0 kcal</strong>
+      </article>
+      <article class="card">
+        <span class="label">Progresso</span>
+        <strong id="progressText">0%</strong>
+      </article>
+    </section>
+
+    <section class="progress-card">
+      <div class="progress-header">
+        <span>Progresso diário</span>
+        <span id="goalText">Meta: 0 kcal</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progressBar"></div>
+      </div>
+    </section>
+
+    <section class="form-card">
+      <h2>Adicionar alimento</h2>
+      <form id="foodForm">
+        <div class="grid">
+          <label>
+            Nome do alimento
+            <input id="foodName" type="text" maxlength="60" placeholder="Ex.: Arroz com frango" required />
+          </label>
+          <label>
+            Calorias
+            <input id="foodCalories" type="number" min="0" step="1" placeholder="350" required />
+          </label>
+          <label>
+            Categoria
+            <select id="foodCategory">
+              <option>Café da manhã</option>
+              <option>Almoço</option>
+              <option>Lanche</option>
+              <option>Jantar</option>
+              <option>Sobremesa</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit">Adicionar</button>
+      </form>
+    </section>
+
+    <section class="list-card">
+      <div class="list-header">
+        <h2>Refeições do dia</h2>
+        <button id="clearAll" class="secondary">Limpar tudo</button>
+      </div>
+      <ul id="foodList" class="food-list"></ul>
+      <p id="emptyState" class="empty-state">Nenhum alimento registrado hoje.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
